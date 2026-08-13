@@ -26,3 +26,4 @@ PGADMIN
     PGADMIN_DEFAULT_EMAIL: admin@example.com
     PGADMIN_DEFAULT_PASSWORD: admin123
 "# frontend-server-templateV1" 
+"# frontend-server-templatev1" 
