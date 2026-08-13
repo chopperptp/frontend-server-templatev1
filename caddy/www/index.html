@@ -1,1 +1,204 @@
-<h1>Caddy is running</h1>
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>patiphan // server</title>
+<style>
+  :root{
+    --navy-950:#0a0e17;
+    --navy-900:#0e1420;
+    --navy-800:#141b2b;
+    --navy-700:#1c2540;
+    --line:#2a3455;
+    --accent:#5eead4;
+    --accent-dim:#2dd4bf;
+    --text:#dbe4ff;
+    --text-dim:#7986ad;
+    --amber:#fbbf24;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:
+      linear-gradient(var(--navy-950), var(--navy-950)) padding-box,
+      repeating-linear-gradient(0deg, var(--navy-800) 0px, var(--navy-800) 1px, transparent 1px, transparent 32px),
+      repeating-linear-gradient(90deg, var(--navy-800) 0px, var(--navy-800) 1px, transparent 1px, transparent 32px);
+    background-color:var(--navy-950);
+    color:var(--text);
+    font-family:"JetBrains Mono","Courier New",monospace;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px 20px;
+    position:relative;
+    overflow-x:hidden;
+  }
+
+  .scanline{
+    position:fixed; inset:0; pointer-events:none;
+    background:linear-gradient(rgba(94,234,212,0.02) 50%, transparent 50%);
+    background-size:100% 4px;
+    animation:scan 8s linear infinite;
+  }
+  @keyframes scan{ from{background-position:0 0;} to{background-position:0 100px;} }
+
+  .table{
+    background:var(--navy-900);
+    border:1px solid var(--line);
+    border-radius:6px;
+    width:min(560px, 92vw);
+    box-shadow:0 0 0 1px rgba(94,234,212,0.05), 0 24px 60px -20px rgba(0,0,0,0.6);
+    animation:rise 0.6s ease-out;
+  }
+  @keyframes rise{ from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);} }
+
+  .table-head{
+    background:var(--navy-700);
+    border-bottom:1px solid var(--line);
+    padding:14px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-radius:6px 6px 0 0;
+  }
+  .table-head .name{
+    color:var(--accent);
+    font-weight:700;
+    letter-spacing:0.5px;
+    font-size:14px;
+  }
+  .table-head .badge{
+    font-size:10px;
+    color:var(--navy-950);
+    background:var(--accent);
+    padding:2px 8px;
+    border-radius:999px;
+    letter-spacing:0.5px;
+  }
+  .dots{display:flex; gap:6px;}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--line);}
+
+  .row{
+    display:grid;
+    grid-template-columns:28px 1fr auto;
+    gap:14px;
+    align-items:center;
+    padding:12px 20px;
+    border-bottom:1px solid var(--navy-800);
+    font-size:13px;
+  }
+  .row:last-child{border-bottom:none;}
+  .key{color:var(--amber); font-size:11px;}
+  .field-name{color:var(--text-dim);}
+  .field-name b{color:var(--text); font-weight:600;}
+  .field-type{color:var(--accent-dim); font-size:11px; text-align:right;}
+
+  .hero-value{
+    padding:22px 20px 6px 20px;
+  }
+  .hero-value .label{
+    font-size:10px;
+    color:var(--text-dim);
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:8px;
+  }
+  .hero-value .value{
+    font-size:clamp(24px, 5.5vw, 34px);
+    font-weight:700;
+    color:var(--text);
+    letter-spacing:-0.5px;
+    line-height:1.2;
+    word-break:break-word;
+  }
+  .hero-value .value .cursor{
+    display:inline-block;
+    width:3px;
+    height:0.9em;
+    background:var(--accent);
+    margin-left:4px;
+    vertical-align:-0.1em;
+    animation:blink 1s step-end infinite;
+  }
+  @keyframes blink{ 50%{opacity:0;} }
+
+  .footer{
+    padding:14px 20px 18px 20px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:11px;
+    color:var(--text-dim);
+  }
+  .footer .pulse{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 0 0 rgba(94,234,212,0.6);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(94,234,212,0.5);}
+    70%{box-shadow:0 0 0 8px rgba(94,234,212,0);}
+    100%{box-shadow:0 0 0 0 rgba(94,234,212,0);}
+  }
+
+  .conn{
+    position:absolute;
+    font-size:9px;
+    color:var(--line);
+    letter-spacing:1px;
+  }
+  .conn-top{top:-1px; left:50%; transform:translate(-50%,-100%); padding-bottom:6px;}
+</style>
+</head>
+<body>
+  <div class="scanline"></div>
+
+  <div class="table">
+    <div class="table-head">
+      <div class="dots">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+      <span class="name">server_status</span>
+      <span class="badge">ONLINE</span>
+    </div>
+
+    <div class="hero-value">
+      <div class="label">host_owner</div>
+      <div class="value">Patiphan<br>Kaewwiset<span class="cursor"></span></div>
+    </div>
+
+    <div class="row">
+      <span class="key">PK</span>
+      <span class="field-name"><b>id</b></span>
+      <span class="field-type">uuid</span>
+    </div>
+    <div class="row">
+      <span class="key">·</span>
+      <span class="field-name"><b>service</b></span>
+      <span class="field-type">varchar(32)</span>
+    </div>
+    <div class="row">
+      <span class="key">·</span>
+      <span class="field-name"><b>engine</b></span>
+      <span class="field-type">caddy/2.x</span>
+    </div>
+    <div class="row">
+      <span class="key">·</span>
+      <span class="field-name"><b>uptime</b></span>
+      <span class="field-type">running</span>
+    </div>
+    <div class="row">
+      <span class="key">FK</span>
+      <span class="field-name"><b>owner_id</b></span>
+      <span class="field-type">→ patiphan.id</span>
+    </div>
+
+    <div class="footer">
+      <div class="pulse"></div>
+      <span>listening on :80 — served by patiphan_kaewwiset's machine</span>
+    </div>
+  </div>
+</body>
+</html>
